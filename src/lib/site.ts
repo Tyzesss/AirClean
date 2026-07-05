@@ -30,13 +30,22 @@ export const ADDRESS = preset.address;
 export const ADDRESS_STREET = preset.addressStreet;
 export const ADDRESS_CITY = preset.addressCity;
 export const ADDRESS_POSTAL = preset.addressPostal;
-export const HOURS = "Pn - Sob: 8:00 - 18:00";
-export const MAPS_URL = `https://maps.google.com/?q=${encodeURIComponent(preset.mapsQuery)}`;
+export const HOURS = preset.hours ?? "Pn - Sob: 8:00 - 18:00";
+export const HOURS_OPENS = preset.hoursOpens ?? "08:00";
+export const HOURS_CLOSES = preset.hoursCloses ?? "18:00";
+export const HOURS_DAYS = preset.hours
+  ? (["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const)
+  : (["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const);
+export const MAPS_URL =
+  preset.mapsUrl ?? `https://maps.google.com/?q=${encodeURIComponent(preset.mapsQuery)}`;
 
-export const GOOGLE_RATING = 4.9;
-export const GOOGLE_REVIEW_COUNT = 48;
+export const GOOGLE_RATING = preset.googleRating ?? 4.9;
+export const GOOGLE_REVIEW_COUNT = preset.googleReviewCount ?? 48;
 export const GOOGLE_REVIEWS_URL = preset.googleReviewsUrl ?? MAPS_URL;
 export const GOOGLE_WRITE_REVIEW_URL = preset.googleWriteReviewUrl ?? "";
+
+export const LOGO_URL = preset.logoUrl;
+export const HERO_IMAGE = preset.heroImage ?? preset.ogImage;
 
 export const SITE_TITLE = preset.siteTitle;
 export const SITE_KEYWORDS = preset.siteKeywords;

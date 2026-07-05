@@ -6,22 +6,23 @@ import {
   Mail,
   MapPin,
   Clock,
-  Wrench,
   Snowflake,
   Wind,
+  Fan,
+  Sparkles,
+  ClipboardList,
   ShieldCheck,
   Zap,
-  Home,
   CheckCircle2,
   Menu,
   X,
   Star,
 } from "lucide-react";
-import heroImage from "@/assets/hero.png";
 import { MobileCarousel } from "@/components/MobileCarousel";
 import { StickyCallBar } from "@/components/StickyCallBar";
 import { HowItWorks } from "@/components/HowItWorks";
 import { GoogleReviewsSection } from "@/components/GoogleReviewsSection";
+import { SiteLogo } from "@/components/SiteLogo";
 import { Reveal } from "@/components/Reveal";
 import {
   Accordion,
@@ -57,6 +58,7 @@ import {
   NIP,
   GALLERY,
   GOOGLE_REVIEWS_URL,
+  HERO_IMAGE,
 } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -86,12 +88,12 @@ const NAV_LINKS = [
 ] as const;
 
 const services = [
-  { icon: Snowflake, title: "Montaż klimatyzacji", desc: "Profesjonalny montaż split i multi-split w domach i mieszkaniach." },
-  { icon: Wrench, title: "Serwis i przeglądy", desc: "Coroczne przeglądy, czyszczenie i ozonowanie urządzeń." },
-  { icon: Wind, title: "Rekuperacja", desc: "Dobór i montaż systemów wentylacji mechanicznej z odzyskiem ciepła." },
-  { icon: Zap, title: "Pompy ciepła", desc: "Dobór i instalacja pomp powietrze-woda dla domów jednorodzinnych." },
-  { icon: Home, title: "Klima do biura", desc: "Systemy klimatyzacji dla lokali usługowych i biur." },
-  { icon: ShieldCheck, title: "Naprawa awaryjna", desc: "Szybka reakcja w przypadku awarii – dojazd nawet tego samego dnia." },
+  { icon: Snowflake, title: "Montaż klimatyzacji", desc: "Kompleksowy montaż urządzeń split i multi-split renomowanych marek." },
+  { icon: Fan, title: "Montaż wentylacji", desc: "Instalacje wentylacyjne: kanały, centrale, rekuperatory i projekty." },
+  { icon: Zap, title: "Pompy ciepła", desc: "Dobór i montaż pomp ciepła dla domów oraz firm na Śląsku." },
+  { icon: Wind, title: "Rekuperacja", desc: "Projektowanie i montaż systemów wentylacji z odzyskiem ciepła." },
+  { icon: ClipboardList, title: "Pomiary i projektowanie", desc: "Precyzyjne pomiary i projekty instalacji dopasowane do budynku." },
+  { icon: Sparkles, title: "Czyszczenie wentylacji", desc: "Profesjonalne czyszczenie kanałów i instalacji wentylacyjnych." },
 ];
 
 const SERVICE_OPTION_GROUPS = [
@@ -100,17 +102,18 @@ const SERVICE_OPTION_GROUPS = [
     options: [
       "Klimatyzacja — dom lub mieszkanie",
       "Klimatyzacja — biuro lub lokal",
+      "Montaż wentylacji",
       "Rekuperacja",
       "Pompa ciepła",
     ],
   },
   {
     label: "Serwis i naprawa",
-    options: ["Przegląd i konserwacja", "Naprawa awaryjna"],
+    options: ["Przegląd i konserwacja", "Czyszczenie wentylacji", "Naprawa awaryjna"],
   },
   {
     label: "Inne",
-    options: ["Potrzebuję doradztwa"],
+    options: ["Pomiary i projektowanie", "Potrzebuję doradztwa"],
   },
 ] as const;
 
@@ -401,10 +404,7 @@ function SiteHeader() {
           className="flex items-center gap-2"
           onClick={() => setMenuOpen(false)}
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-accent text-white shadow-glow">
-            <Snowflake className="h-5 w-5" />
-          </div>
-          <span className="font-bold tracking-tight text-foreground">{SITE_NAME}</span>
+          <SiteLogo />
         </a>
 
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
@@ -471,7 +471,7 @@ function Index() {
         <div className="hero-services-bg" aria-hidden>
           <div
             className="hero-photo"
-            style={{ backgroundImage: `url(${heroImage})` }}
+            style={{ backgroundImage: `url(${HERO_IMAGE})` }}
           />
           <div className="hero-photo-scrim" />
         </div>
@@ -488,9 +488,9 @@ function Index() {
             </span>
 
             <h1 className="hero-enter hero-enter-delay-1 mt-3 text-[2.5rem] font-bold leading-[1.06] max-md:mx-auto md:mt-4 md:text-[3.25rem] lg:text-[3.5rem]">
-              Montaż i serwis
+              Systemy wentylacji
               <br />
-              klimatyzacji
+              i klimatyzacji
             </h1>
 
             <p className="hero-enter hero-enter-delay-2 mt-2 text-xl font-medium text-white/85 md:mt-2 md:text-2xl">
@@ -554,7 +554,7 @@ function Index() {
           id="uslugi"
           eyebrow="Usługi"
           title="Nasze usługi"
-          subtitle="Montaż split i multi-split w domach, mieszkaniach i biurach."
+          subtitle="Montaż klimatyzacji, wentylacji i pomp ciepła w domach, mieszkaniach i biurach."
           glow={{ x: "22%", y: "58%", strength: 0.035 }}
         >
           <MobileCarousel dark items={services} renderItem={(s) => <ServiceCard s={s} index={services.indexOf(s)} />} />
@@ -636,7 +636,7 @@ function Index() {
                 <p className="section-eyebrow">Kontakt</p>
                 <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-white">Skontaktuj się z nami</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/75">
-                  Zadzwoń, napisz na e-mail lub odwiedź nas — jesteśmy czynni Pn–Sob 8:00–18:00.
+                  Zadzwoń, napisz na e-mail lub odwiedź nas — biuro czynne: {HOURS}.
                 </p>
               </Reveal>
 
@@ -662,7 +662,7 @@ function Index() {
                 <p className="section-eyebrow">Kontakt</p>
                 <h2 className="mt-1.5 text-4xl font-bold tracking-tight text-white">Skontaktuj się z nami</h2>
                 <p className="mt-1.5 text-base leading-relaxed text-white/75">
-                  Zadzwoń, napisz na e-mail lub odwiedź nas — jesteśmy czynni Pn–Sob 8:00–18:00.
+                  Zadzwoń, napisz na e-mail lub odwiedź nas — biuro czynne: {HOURS}.
                 </p>
               </Reveal>
 

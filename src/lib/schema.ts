@@ -3,6 +3,9 @@ import {
   EMAIL,
   GOOGLE_RATING,
   GOOGLE_REVIEW_COUNT,
+  HOURS_OPENS,
+  HOURS_CLOSES,
+  HOURS_DAYS,
   MAPS_URL,
   PHONE_E164,
   SITE_CITY,
@@ -41,9 +44,9 @@ export function localBusinessJsonLd() {
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "08:00",
-        closes: "18:00",
+        dayOfWeek: [...HOURS_DAYS],
+        opens: HOURS_OPENS,
+        closes: HOURS_CLOSES,
       },
     ],
     sameAs: [MAPS_URL],
